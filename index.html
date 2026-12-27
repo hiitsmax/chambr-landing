@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chambr | Talk it over with three minds</title>
+<meta name="description" content="Write what is on your mind. chambr picks three people, and your Claude, Codex or Antigravity subscription gives them a voice.">
+<meta name="theme-color" content="#f0602b">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="assets/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>if (matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 600px)").matches) document.documentElement.className = "play";</script>
+<script type="module" src="main.js" onerror="document.documentElement.className=''"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+<symbol id="i-messages" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></symbol>
+<symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 6v16"/><path d="m19 13 2-1a9 9 0 0 1-18 0l2 1"/><path d="M9 11h6"/><circle cx="12" cy="4" r="2"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+<symbol id="l-claude" viewBox="0 0 248 248"><path fill="currentColor" d="M52.4285 162.873L98.7844 136.879L99.5485 134.602L98.7844 133.334H96.4921L88.7237 132.862L62.2346 132.153L39.3113 131.207L17.0249 130.026L11.4214 128.844L6.2 121.873L6.7094 118.447L11.4214 115.257L18.171 115.847L33.0711 116.911L55.485 118.447L71.6586 119.392L95.728 121.873H99.5485L100.058 120.337L98.7844 119.392L97.7656 118.447L74.5877 102.732L49.4995 86.1905L36.3823 76.62L29.3779 71.7757L25.8121 67.2858L24.2839 57.3608L30.6515 50.2716L39.3113 50.8623L41.4763 51.4531L50.2636 58.1879L68.9842 72.7209L93.4357 90.6804L97.0015 93.6343L98.4374 92.6652L98.6571 91.9801L97.0015 89.2625L83.757 65.2772L69.621 40.8192L63.2534 30.6579L61.5978 24.632C60.9565 22.1032 60.579 20.0111 60.579 17.4246L67.8381 7.49965L71.9133 6.19995L81.7193 7.49965L85.7946 11.0443L91.9074 24.9865L101.714 46.8451L116.996 76.62L121.453 85.4816L123.873 93.6343L124.764 96.1155H126.292V94.6976L127.566 77.9197L129.858 57.3608L132.15 30.8942L132.915 23.4505L136.608 14.4708L143.994 9.62643L149.725 12.344L154.437 19.0788L153.8 23.4505L150.998 41.6463L145.522 70.1215L141.957 89.2625H143.994L146.414 86.7813L156.093 74.0206L172.266 53.698L179.398 45.6635L187.803 36.802L193.152 32.5484H203.34L210.726 43.6549L207.415 55.1159L196.972 68.3492L188.312 79.5739L175.896 96.2095L168.191 109.585L168.882 110.689L170.738 110.53L198.755 104.504L213.91 101.787L231.994 98.7149L240.144 102.496L241.036 106.395L237.852 114.311L218.495 119.037L195.826 123.645L162.07 131.592L161.696 131.893L162.137 132.547L177.36 133.925L183.855 134.279H199.774L229.447 136.524L237.215 141.605L241.8 147.867L241.036 152.711L229.065 158.737L213.019 154.956L175.45 145.977L162.587 142.787H160.805V143.85L171.502 154.366L191.242 172.089L215.82 195.011L217.094 200.682L213.91 205.172L210.599 204.699L188.949 188.394L180.544 181.069L161.696 165.118H160.422V166.772L164.752 173.152L187.803 207.771L188.949 218.405L187.294 221.832L181.308 223.959L174.813 222.777L161.187 203.754L147.305 182.486L136.098 163.345L134.745 164.2L128.075 235.42L125.019 239.082L117.887 241.8L111.902 237.31L108.718 229.984L111.902 215.452L115.722 196.547L118.779 181.541L121.58 162.873L123.291 156.636L123.14 156.219L121.773 156.449L107.699 175.752L86.304 204.699L69.3663 222.777L65.291 224.431L58.2867 220.768L58.9235 214.27L62.8713 208.48L86.304 178.705L100.44 160.155L109.551 149.507L109.462 147.967L108.959 147.924L46.6977 188.512L35.6182 189.93L30.7788 185.44L31.4156 178.115L33.7079 175.752L52.4285 162.873Z"/></symbol>
+<symbol id="l-codex" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/></symbol>
+<symbol id="l-antigravity" viewBox="20 20 140 140"><path fill="currentColor" d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+</svg>
+<canvas class="ground" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Main">
+  <a class="paper brand" href="#main"><img src="icon.svg" alt="" width="22" height="22">chambr</a>
+  <a class="paper wide" href="#minds">The minds</a>
+  <a class="paper wide" href="#talk">How they talk</a>
+  <a class="paper wide" href="#subscriptions">Subscriptions</a>
+  <a class="paper" href="https://github.com/hiitsmax/chambr-app"><svg class="i mark"><use href="#i-github"/></svg><span class="wide">GitHub</span></a>
+  <a class="paper blue" href="#download"><svg class="i"><use href="#i-download"/></svg>Download</a>
+</nav>
+<nav class="rail" aria-label="Sections" hidden>
+  <a href="#main"><span>Intro</span></a>
+  <a href="#minds"><span>The minds</span></a>
+  <a href="#talk"><span>How they talk</span></a>
+  <a href="#subscriptions"><span>Subscriptions</span></a>
+  <a href="#download"><span>Download</span></a>
+</nav>
+
+<main id="main">
+
+<section class="scene intro" data-scene="intro">
+  <div class="stage">
+    <div class="pitch">
+      <h1 aria-label="Talk it over with three minds"><span>Talk it over with</span> <span class="who"><b>Hokusai.</b></span></h1>
+      <p>Write what is on your mind. chambr picks three people, and your Claude, Codex or Antigravity subscription gives them a voice.</p>
+    </div>
+    <div class="table" aria-hidden="true">
+      <div class="guests">
+        <figure class="guest seat0"><div class="face"><canvas></canvas></div><figcaption><b></b><span></span></figcaption></figure>
+        <figure class="guest seat1"><div class="face"><canvas></canvas></div><figcaption><b></b><span></span></figcaption></figure>
+        <figure class="guest seat2"><div class="face"><canvas></canvas></div><figcaption><b></b><span></span></figcaption></figure>
+      </div>
+      <div class="composer">
+        <div class="box"><p class="text"><span class="typed"></span><i class="caret"></i></p></div>
+        <div class="bar">
+          <span class="pick"><svg class="i"><use href="#i-columns"/></svg>Debate<svg class="i"><use href="#i-chevron"/></svg></span>
+          <span class="pick kind"><svg class="i"><use href="#i-anchor"/></svg><span>Deep</span><svg class="i"><use href="#i-chevron"/></svg></span>
+          <span class="go"><svg class="i"><use href="#i-up"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene minds" data-scene="minds" aria-label="The minds">
+  <span class="land" id="minds"></span>
+  <div class="stage">
+    <canvas class="wall" aria-hidden="true"></canvas>
+    <span class="nametag" aria-hidden="true"></span>
+    <div class="notes">
+      <article><h2>Cooks sit next to philosophers.</h2><p>Spies and mathematicians are here too. You can read about each one in the app.</p></article>
+      <article><h2>A model plays each person.</h2><p>Each one comes with notes on how they speak, the streets they knew and the things that happened to them.</p></article>
+      <article><h2>chambr picks three for your question.</h2><p>Ask for a practical table or a strange one, and other people sit down.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="scene talk" data-scene="talk" aria-label="How they talk">
+  <span class="land" id="talk"></span>
+  <div class="stage">
+    <div class="pair">
+      <section class="debate">
+        <header><h2><svg class="i"><use href="#i-columns"/></svg>Debate</h2><p>All three answer at once, side by side.</p></header>
+        <div class="windows">
+          <article class="window seat0"><div class="face"><canvas data-face="Q237173"></canvas></div><h3>Mary Parker Follett</h3>
+            <p class="take">Think of the kitchen drawer in a house two people share, with the string, the spoons and the loose coins. Nobody counts while it stands open. The day one of you starts counting silently, the drawer is <u>locked</u>, though no key has turned. … <mark>Friends can arrange a payment; they cannot arrange a silence.</mark></p></article>
+          <article class="window seat1"><div class="face"><canvas data-face="Q6512"></canvas></div><h3>Søren Kierkegaard</h3>
+            <p class="take">Ask him. And quickly, before the coin becomes a third guest at your table. I picture two friends in a pastry shop, fifty different cups on the shelf, and between them a few rigsdaler nobody mentions. … So <mark>say it yourself, to his face, plainly</mark>, with no hints and no go-between.</p></article>
+          <article class="window seat2"><div class="face"><canvas data-face="Q9387"></canvas></div><h3>Max Weber</h3>
+            <p class="take">Ask. Ask today, not after another month of polite silence. … A labourer on the Elbe estates goes to the bailiff's office on payday with his book open and asks for his wage. He does not apologise for asking. <mark>Ask the same way.</mark></p></article>
+        </div>
+      </section>
+      <section class="group">
+        <header><h2><svg class="i"><use href="#i-messages"/></svg>Group chat</h2><p>They take turns, and they object to each other.</p></header>
+        <div class="thread"><div>
+          <p class="you" data-turn="1"><span>My best friend owes me money. Do I ask for it back?</span></p>
+          <div class="msg seat0"><div class="face"><canvas data-face="Q237173"></canvas></div><div class="bubble"><b>Mary Parker Follett</b><p class="take">Yes, ask. What one friend owes another is hardly worth a thought, but <u>a silence about it</u> is worth a great deal. <mark>Ask plainly, as you would ask for the salt.</mark></p></div></div>
+          <div class="msg seat1"><div class="face"><canvas data-face="Q6512"></canvas></div><div class="bubble"><b>Søren Kierkegaard</b><p class="take">Ask for the salt, says <span class="at">Mary Parker Follett</span>, so charmingly. But salt never blushes. <u>Does he know</u> he owes it, or is only your ledger awake?</p></div></div>
+          <div class="msg seat2"><div class="face"><canvas data-face="Q9387"></canvas></div><div class="bubble"><b>Max Weber</b><p class="take">Ask him, and ask once, <mark>to his face</mark>: how much, and since when? <u>Silence</u> sours a friendship faster than the money does.</p></div></div>
+          <p class="you" data-turn="2"><span><span class="at">@Max Weber</span> and if he says no?</span></p>
+          <div class="msg seat2"><div class="face"><canvas data-face="Q9387"></canvas></div><div class="bubble"><b>Max Weber</b><p class="take">Then you know what he is. Write down the <mark>sum and the date</mark>, and if he refuses, <u>go to court</u>. Honour does not wait for friendship to pay.</p></div></div>
+          <div class="msg seat0"><div class="face"><canvas data-face="Q237173"></canvas></div><div class="bubble"><b>Mary Parker Follett</b><p class="take"><mark>Court?</mark> I would not go there first, <span class="at">Max Weber</span>. If he says no, ask him what the no is really about: <u>the money, or something else</u> between you.</p></div></div>
+        </div></div>
+      </section>
+    </div>
+    <div class="composer" aria-hidden="true">
+      <div class="box"><p class="text"><span class="typed"></span><i class="caret"></i></p></div>
+      <div class="bar">
+        <span class="seat"><span class="face seat0"><canvas data-face="Q237173"></canvas></span><span><i class="wide">Mary Parker </i>Follett</span><i class="caret"></i><svg class="i"><use href="#i-hourglass"/></svg></span>
+        <span class="seat"><span class="face seat1"><canvas data-face="Q6512"></canvas></span><span><i class="wide">Søren </i>Kierkegaard</span><i class="caret"></i><svg class="i"><use href="#i-ear"/></svg></span>
+        <span class="seat"><span class="face seat2"><canvas data-face="Q9387"></canvas></span><span><i class="wide">Max </i>Weber</span><i class="caret"></i><svg class="i"><use href="#i-ear"/></svg></span>
+        <span class="go"><svg class="i"><use href="#i-up"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene engine" id="subscriptions" data-scene="engine" aria-label="Your subscriptions">
+  <div class="stage">
+    <header>
+      <h2>It runs on your Mac, with the subscriptions you pay for.</h2>
+      <div class="captions">
+        <p>Connect Claude, Codex or Antigravity.</p>
+        <p>Set how much each one speaks.</p>
+        <p>Set how much of each plan to keep. Below that, another one speaks.</p>
+        <p>Ask in the app. With the plugin, ask from Claude Code, Codex or Antigravity too.</p>
+      </div>
+    </header>
+    <div class="plans">
+      <article class="plan" data-plan="claude">
+        <header><svg class="logo"><use href="#l-claude"/></svg><b>Claude</b><span class="state">Connected</span></header>
+        <label class="slider" data-k="favor"><svg class="i"><use href="#i-scale"/></svg><b>Preference</b><span></span><input type="range" min="0" max="100" value="50" aria-label="Preference for Claude"></label>
+        <label class="slider" data-k="floor"><svg class="i"><use href="#i-calendar"/></svg><b>Week</b><span></span><input type="range" min="0" max="100" value="20" aria-label="Claude: part of the week to keep"></label>
+      </article>
+      <article class="plan" data-plan="codex">
+        <header><svg class="logo"><use href="#l-codex"/></svg><b>Codex</b><span class="state">Connected</span></header>
+        <label class="slider" data-k="favor"><svg class="i"><use href="#i-scale"/></svg><b>Preference</b><span></span><input type="range" min="0" max="100" value="50" aria-label="Preference for Codex"></label>
+        <label class="slider" data-k="floor"><svg class="i"><use href="#i-calendar"/></svg><b>Week</b><span></span><input type="range" min="0" max="100" value="20" aria-label="Codex: part of the week to keep"></label>
+      </article>
+      <article class="plan" data-plan="antigravity">
+        <header><svg class="logo"><use href="#l-antigravity"/></svg><b>Antigravity</b><span class="state">Connected</span></header>
+        <label class="slider" data-k="favor"><svg class="i"><use href="#i-scale"/></svg><b>Preference</b><span></span><input type="range" min="0" max="100" value="50" aria-label="Preference for Antigravity"></label>
+        <label class="slider" data-k="floor"><svg class="i"><use href="#i-calendar"/></svg><b>Week</b><span></span><input type="range" min="0" max="100" value="20" aria-label="Antigravity: part of the week to keep"></label>
+      </article>
+    </div>
+    <canvas class="stream" aria-hidden="true"></canvas>
+    <img class="core" src="icon.svg" alt="">
+    <div class="out">
+      <article class="mac">
+        <header><i></i><i></i><i></i><b>Leaving a job for a bakery</b></header>
+        <div class="thread"><div>
+          <p class="you"><span>Should I quit my job to open a bakery?</span></p>
+          <div class="msg seat0"><div class="face"><canvas data-face="Q319331"></canvas></div><div class="bubble"><b>Josiah Wedgwood</b><p class="take">Hah, if your bench at the old master's makes you limp, <mark>quit and fire your own ovens</mark>! When my brother scoffed at my trials I left his works. Have you <u>baked one sound loaf</u> for buyers yet, or only dreamed of flour?</p></div></div>
+          <div class="msg seat1"><div class="face"><canvas data-face="Q446490"></canvas></div><div class="bubble"><b>Hetty Green</b><p class="take">Hold on, <span class="at">Josiah Wedgwood</span>, before firing any ovens, <mark>whose money buys the flour</mark>? What is the rent on the shop, and are you borrowing at <u>six per cent</u> to pay a landlord while your bread goes stale?</p></div></div>
+          <div class="msg seat2"><div class="face"><canvas data-face="Q313744"></canvas></div><div class="bubble"><b>Auguste Escoffier</b><p class="take">I hope your family is well. <span class="at">Hetty Green</span> counts the rent, yet <mark>four o'clock every morning</mark> in coke heat is another account: who at home will bear those hours while you bake?</p></div></div>
+        </div></div>
+      </article>
+      <article class="agent">
+        <header><svg class="logo"><use href="#l-claude"/></svg><svg class="logo"><use href="#l-codex"/></svg><svg class="logo"><use href="#l-antigravity"/></svg></header>
+        <p>Ask chambr how I tell my father he is wrong.</p>
+        <p class="tool">chambr <span>ask_minds</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="download" aria-label="Download">
+  <h2 class="sr">Download chambr</h2>
+  <div class="sheet">
+    <div>
+      <a class="paper blue big" href="https://github.com/hiitsmax/chambr-app/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download for Mac</a>
+      <ul>
+        <li>Mac with Apple silicon</li>
+        <li>macOS 13 or later</li>
+        <li>Claude Code, Codex or Antigravity, signed in</li>
+        <li><a href="https://github.com/hiitsmax/chambr-app">Open source</a>, MIT license</li>
+      </ul>
+    </div>
+    <div>
+      <p class="warn"><svg class="i"><use href="#i-alert"/></svg>The app is unsigned at the moment.</p>
+      <ol>
+        <li>Drag chambr to Applications.</li>
+        <li>Open it and close the warning.</li>
+        <li>Go to System Settings, Privacy &amp; Security.</li>
+        <li>Click Open Anyway.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="brand"><img src="icon.svg" alt="" width="22" height="22">chambr</p>
+    <p>A model writes the voices. These people never said these words.</p>
+  </div>
+  <nav aria-label="App"><h2>App</h2><a href="https://github.com/hiitsmax/chambr-app/releases/latest">Download</a><a href="https://github.com/hiitsmax/chambr-app/releases">Releases</a><a href="#minds">The minds</a><a href="#talk">How they talk</a><a href="#subscriptions">Subscriptions</a></nav>
+  <nav aria-label="Source"><h2>Source</h2><a href="https://github.com/hiitsmax/chambr-app">GitHub</a><a href="https://github.com/hiitsmax/chambr-app#readme">Read me</a><a href="https://github.com/hiitsmax/chambr-app#from-other-agents">Plugin for agents</a><a href="https://github.com/hiitsmax/chambr-app/issues">Report a problem</a></nav>
+  <nav aria-label="Credits"><h2>Credits</h2><a href="credits.html">Photos</a><a href="https://github.com/hiitsmax">hiitsmax</a></nav>
+  <p class="fine">Claude, Codex and Antigravity are marks of their owners. chambr is an independent project.</p>
+</footer>
+</body>
+</html>

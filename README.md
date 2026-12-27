@@ -1,6 +1,6 @@
 # chambr-landing
 
-The page of [chambr](https://github.com/hiitsmax/chambr-app): https://hiitsmax.github.io/chambr-landing/
+The page of [chambr](https://github.com/hiitsmax/chambr-app): https://chambr.hiitsmax.com/
 
 Plain HTML, CSS and JavaScript, without a build. To see it on your computer:
 
